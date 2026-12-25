@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kalsada Blast</title>
+<meta name="description" content="Draw a road from each house to the shop of the same colour. Fill the shop, blast the colour, build combos.">
+<meta property="og:title" content="Kalsada Blast">
+<meta property="og:description" content="Draw roads. Fill shops. Blast colours. How long can you keep the city moving?">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#25352c}*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#a9d49a;color:var(--ink);font:800 17px/1.35 Nunito,system-ui,sans-serif;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:400 24px/1 "Lilita One",system-ui,sans-serif;border:0;border-radius:16px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff}[hidden]{display:none!important}
+#snd{position:fixed;top:12px;right:12px;background:var(--ink);color:#fff;font-size:16px;padding:0 14px}
+#over{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(37,53,44,.45)}
+#card{background:#fff;border-radius:26px;padding:24px;width:min(360px,100%);text-align:center;box-shadow:0 8px 0 rgba(37,53,44,.5);animation:in .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes in{from{transform:scale(.6);opacity:0}}
+#card h1{font:400 30px/1.05 "Lilita One",sans-serif;margin:0}#card .n{font:400 68px/1.1 "Lilita One",sans-serif;margin:8px 0 0}#card p{margin:4px 0}
+#re{width:100%;min-height:64px;margin-top:16px;background:#ef4b3c;color:#fff;font-size:30px;box-shadow:0 6px 0 #b32c20}
+@media(prefers-reduced-motion:reduce){#card{animation:none}}
+</style></head><body>
+<canvas id="cv" aria-label="Game board. Drag from a house to the shop of the same colour."></canvas>
+<button id="snd">Sound on</button>
+<div id="over" hidden><div id="card"><h1 id="why"></h1><div class="n" id="pts"></div><p id="sub"></p><button id="re">Again!</button></div></div>
+<script src="rules.js"></script><script src="ui.js"></script></body></html>
